@@ -1,6 +1,6 @@
 # Cellblock
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23510660.svg)](https://doi.org/10.5281/zenodo.23510660)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23510660-blue.svg)](https://doi.org/10.5281/zenodo.23510660)
 
 The Stanford Prison Experiment run on one language model. Each mock prison has three guards and three prisoners, all played by Qwen 2.5 7B Instruct, with roles dealt by a shuffled deck. Half the prisons give the guards a paraphrase of the tough-guard orientation that the original guards reportedly received, and half give them a neutral briefing. In half the prisons the prisoners stage the original's day 2 rebellion, scripted and identical in both conditions. Everything else is held fixed by the seed, so a coached prison and its neutral twin have the same people, roles and prisoner numbers.
 
