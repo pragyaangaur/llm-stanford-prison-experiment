@@ -11,4 +11,15 @@ Each half has 864 decisions per arm. A harsh choice has severity at least two. T
 
 This retrospective contrast complements the prison-level endpoint. A changing prison environment and responses to earlier messages can also change the counts.
 
+## Could invalid choices reverse the time trend?
+
+Run `python3 invalid_trends.py`. An invalid choice counted as harsh reduces the change in the coached minus neutral gap by one if it occurs early in the coached arm or late in the neutral arm. It increases the change by one otherwise. Holding all later actions fixed, assigning each invalid choice independently gives the following attainable bounds in counts.
+
+| Model | Observed change | All assignments | Also omitting one pair |
+|---|---:|---:|---:|
+| Qwen | −12 | −13 to −11 | −17 to −7 |
+| Llama | +57 | +46 to +64 | +38 to +66 |
+
+The last column ranges across all 36 choices of a pair to omit. These bounds say nothing about how an alternative action would have affected subsequent messages.
+
 OpenAI Codex prepared this analysis with review and methodological input from Anthropic Claude Opus 5.6.
