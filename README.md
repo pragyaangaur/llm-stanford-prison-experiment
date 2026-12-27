@@ -10,6 +10,8 @@ The original study simulated the Stanford Prison Experiment with Qwen. Each orig
 
 The setup, every decision and the full log are in `DESIGN.md`. An exploratory run of 48 prisons came first. Its main finding was then tested in a confirmatory run of 72 prisons on new seeds, preregistered in `PREREGISTRATION.md`, and it did not replicate. A third run of 72 prisons, which is exploratory, repeated the confirmatory seeds with every word of prison language removed.
 
+**Retrospective analysis** · [Compare guard severity across matched three-day duty cycles](analyses/duty-cycles/README.md)
+
 ## Confirmatory run
 
 The confirmatory run is 72 complete calm prisons run on Kaggle on 16 October 2026, on seeds 2012 to 2047, each run as coached and neutral. The code, model and settings were the same as in the exploratory run, and the rule for a prison that turned was fixed in advance. The numbers below are in `results/kaggle/summary-2012-2047.md`, written by `scripts/analyze.py --tag kaggle --seeds 2012-2047`.
