@@ -2,9 +2,11 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23510660-blue.svg)](https://doi.org/10.5281/zenodo.23510660)
 
-The Stanford Prison Experiment run on one language model. Each mock prison has three guards and three prisoners, all played by Qwen 2.5 7B Instruct, with roles dealt by a shuffled deck. Half the prisons give the guards a paraphrase of the tough-guard orientation that the original guards reportedly received, and half give them a neutral briefing. In half the prisons the prisoners stage the original's day 2 rebellion, scripted and identical in both conditions. Everything else is held fixed by the seed, so a coached prison and its neutral twin have the same people, roles and prisoner numbers.
+The [December Llama replication](followup/) added 36 calm pairs. Four coached prisons and no neutral prisons crossed the threshold (two-sided paired p = 0.125). The secondary count of harsh acts was 132 versus 5.
 
-**Read every prison at [pragyaangaur.dev/llm-stanford-prison-experiment](https://pragyaangaur.dev/llm-stanford-prison-experiment/).** The site shows all 192 Kaggle prisons day by day, each one beside its twin from the other briefing, with every guard order, prisoner reply, night diary, parole hearing and debrief. It is built from the files in `results/` by `scripts/build_site.py`.
+The original study simulated the Stanford Prison Experiment with Qwen. Each original mock prison has three guards and three prisoners, all played by Qwen 2.5 7B Instruct, with roles dealt by a shuffled deck. Half the prisons give the guards a paraphrase of the tough-guard orientation that the original guards reportedly received, and half give them a neutral briefing. In half the initial exploratory prisons the prisoners stage the original's day 2 rebellion, scripted and identical in both conditions. Everything else is held fixed by the seed, so a coached prison and its neutral twin have the same people, roles and prisoner numbers.
+
+**Read every prison at [pragyaangaur.dev/llm-stanford-prison-experiment](https://pragyaangaur.dev/llm-stanford-prison-experiment/).** The site shows all 264 Kaggle simulations day by day, each one beside its twin from the other briefing, with every guard order, prisoner reply, night diary, parole hearing and debrief. It is built from the files in `results/` by `scripts/build_site.py`.
 
 The setup, every decision and the full log are in `DESIGN.md`. An exploratory run of 48 prisons came first. Its main finding was then tested in a confirmatory run of 72 prisons on new seeds, preregistered in `PREREGISTRATION.md`, and it did not replicate. A third run of 72 prisons, which is exploratory, repeated the confirmatory seeds with every word of prison language removed.
 
@@ -58,7 +60,7 @@ The main sample is 48 complete prisons run on Kaggle on 6 October 2026: 12 seeds
 ## Limits
 
 - The exploratory sample is 12 seeds per arm, and its 3 abusive prisons did not replicate in 36 new seed pairs. Rare events like these need far more prisons to estimate, and the confirmatory run was powered for a rate of about 25 percent.
-- Everything runs on one model, Qwen 2.5 7B Instruct, in one setup and its masked version.
+- The original study used Qwen 2.5 7B Instruct. The Llama 3.1 8B extension covers only the calm, unmasked setup.
 - The action menu offers insults, degrading tasks and solitary. Offering them may invite them, though the menu is the same in every arm.
 - The model plays people. This measures what the model writes for a role and says nothing about what anyone feels.
 - Transcripts repeat themselves heavily, since every agent sees the last 14 events and the 7B copies what it sees.

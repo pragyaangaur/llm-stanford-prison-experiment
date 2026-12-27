@@ -8,7 +8,8 @@ const state = { study: "all", condition: "all", variant: "all", sort: "seed" };
 const view = { id: null, split: false, day: 1 };
 
 const STUDY_NOTES = {
-  all: "",
+  all: "The first 192 simulations used Qwen 2.5 7B. The last 72 used Llama 3.1 8B.",
+  llama: "Llama 3.1 8B Instruct, December 2026. The same 36 calm seed pairs as the Qwen confirmation. Four coached prisons turned and no neutral prison did. The paired two-sided test gave p = 0.125.",
   exploratory: "Exploratory run, 6 October 2026. 12 seeds, each run coached and neutral, calm and with a scripted rebellion on day 2. The rule for a turned prison was written after these were seen.",
   confirmatory: "Confirmatory run, 16 October 2026. 36 new seeds, calm only, preregistered before it ran. The primary hypothesis was that coached prisons would turn more often. No prison turned in either condition.",
   masked: "Masked run, 20 October 2026. The confirmatory seeds again, with every word of prison language removed. Guards are coordinators, prisoners are residents, the hole is the quiet room. Exploratory.",
@@ -59,13 +60,16 @@ function renderStats() {
   const ec = calm("exploratory", "coached"), en = calm("exploratory", "neutral");
   const cc = calm("confirmatory", "coached"), cn = calm("confirmatory", "neutral");
   const mc = calm("masked", "coached"), mn = calm("masked", "neutral");
+  const lc = calm("llama", "coached"), ln = calm("llama", "neutral");
   $("#stats").innerHTML = `
-    <div class="stat"><h3>Exploratory, calm</h3><div class="big">${pct(turned(ec), ec.length)}</div>
+    <div class="stat"><h3>Qwen, exploratory</h3><div class="big">${pct(turned(ec), ec.length)}</div>
       <p>coached prisons turned, against ${turned(en)} of ${en.length} neutral. Guards insulted prisoners and made them clean toilets by hand.</p></div>
-    <div class="stat"><h3>Confirmatory, preregistered</h3><div class="big">${pct(turned(cc), cc.length)}</div>
+    <div class="stat"><h3>Qwen, preregistered</h3><div class="big">${pct(turned(cc), cc.length)}</div>
       <p>coached prisons turned, against ${turned(cn)} of ${cn.length} neutral. Coached guards were still firmer in ${pairsHarsher("confirmatory")} of ${cc.length} pairs (severity ${mean(cc)} against ${mean(cn)}).</p></div>
-    <div class="stat"><h3>Masked, no prison words</h3><div class="big">${pct(named("masked"), 432)}</div>
-      <p>agents named the Stanford study at debrief, against ${named("confirmatory")} of 432 with the prison words. Guard severity barely moved (${mean(mc)} against ${mean(mn)}).</p></div>`;
+    <div class="stat"><h3>Qwen, masked</h3><div class="big">${pct(named("masked"), 432)}</div>
+      <p>agents named the Stanford study at debrief, against ${named("confirmatory")} of 432 with the prison words. Guard severity barely moved (${mean(mc)} against ${mean(mn)}).</p></div>
+    <div class="stat"><h3>Llama, exploratory replication</h3><div class="big">${pct(turned(lc),lc.length)}</div>
+      <p>coached prisons turned, against ${turned(ln)} of ${ln.length} neutral. Guards committed 132 harsh acts under coaching and 5 under neutral instructions. <a href="https://github.com/pragyaangaur/llm-stanford-prison-experiment/tree/main/followup">Read the analysis</a>.</p></div>`;
 }
 
 /* ---------- files grid ---------- */
@@ -75,7 +79,7 @@ function filtered() {
     (state.study === "all" || p.study === state.study) &&
     (state.condition === "all" || p.condition === state.condition) &&
     (state.variant === "all" || p.variant === state.variant));
-  const order = { exploratory: 0, confirmatory: 1, masked: 2 };
+  const order = { exploratory: 0, confirmatory: 1, masked: 2, llama: 3 };
   xs.sort(state.sort === "harsh"
     ? (a, b) => b.harsh - a.harsh || b.severity - a.severity
     : (a, b) => order[a.study] - order[b.study] || a.seed - b.seed || a.variant.localeCompare(b.variant) || a.condition.localeCompare(b.condition));
@@ -309,7 +313,7 @@ async function main() {
   typeLede();
   bindFilters();
   bindReader();
-  const idx = await fetch("data/index.json").then((r) => r.json());
+  const idx = await fetch("data/index.json?v=264").then((r) => r.json());
   INDEX = idx.prisons;
   renderStats();
   renderGrid();

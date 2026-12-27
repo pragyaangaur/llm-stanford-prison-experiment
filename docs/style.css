@@ -125,7 +125,7 @@ main { position: relative; }
 .brief.coached { border-color: var(--red-ink); }
 .brief-label { display: block; font-family: var(--mono); font-weight: 700; text-transform: uppercase; font-size: .75rem; letter-spacing: .1em; margin-bottom: .4rem; }
 .brief.coached .brief-label { color: var(--red-ink); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--ink); border: 1px solid var(--ink); margin: 1.6rem 0 1.2rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--ink); border: 1px solid var(--ink); margin: 1.6rem 0 1.2rem; }
 .stat { background: var(--paper); padding: 1rem; }
 .stat h3 { margin: 0 0 .5rem; font-family: var(--type); font-weight: 400; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); }
 .stat .big { font-family: var(--stencil); font-weight: 800; font-size: 2.6rem; line-height: 1; }

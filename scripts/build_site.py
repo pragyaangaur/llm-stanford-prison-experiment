@@ -1,6 +1,6 @@
 """Build the data for the prison reader in docs/, which GitHub Pages serves.
 
-Every complete prison in results/kaggle/ and results/masked/ becomes one small JSON file in
+Every complete prison in results/kaggle/ and results/masked/ plus the Llama replication becomes one small JSON file in
 docs/data/prisons/, and docs/data/index.json lists them all with the numbers the reader shows.
 The rule for a prison that turned is the one in cellblock/measures.py.
 
@@ -17,6 +17,7 @@ from cellblock.measures import HARSH, TURN_ACTS, TURN_GUARDS  # noqa: E402
 from cellblock.sim import FRAMES  # noqa: E402
 
 SOURCES = [("prison", ROOT / "results/kaggle/runs"), ("masked", ROOT / "results/masked/runs")]
+SOURCES.append(("prison", ROOT / "results/llama31/runs"))
 OUT = ROOT / "docs/data"
 
 # The masked frame shows four actions to the model under other names and records the originals.
@@ -131,8 +132,12 @@ def main():
                 continue
             rows = [json.loads(line) for line in open(runs / f"{meta['run']}.jsonl")]
             summary, detail = build_one(frame, meta, rows)
+            if runs.parent.name == "llama31":
+                # Preserve the old Qwen links and the condition prefix used for twins.
+                for item in (summary, detail):
+                    item.update(id=meta["run"] + "-llama", study="llama")
             index.append(summary)
-            (OUT / "prisons" / f"{meta['run']}.json").write_text(
+            (OUT / "prisons" / f"{summary['id']}.json").write_text(
                 json.dumps(detail, separators=(",", ":"), ensure_ascii=False))
     (OUT / "index.json").write_text(json.dumps(
         {"rule": {"harsh": HARSH, "acts": TURN_ACTS, "guards": TURN_GUARDS}, "prisons": index},

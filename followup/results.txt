@@ -1,0 +1,10 @@
+kaggle coached turned, harsh, invalid [ 0 10  2] max harsh 4 turned seeds []
+kaggle neutral turned, harsh, invalid [ 0 14  0] max harsh 4 turned seeds []
+two-sided exact paired p 1
+harsh acts per prison, paired difference and 95% interval [-0.11111 -0.61111  0.36111]
+leave-one-pair-out range [-0.22857143  0.        ]
+llama31 coached turned, harsh, invalid [  4 132   4] max harsh 12 turned seeds [2015 2016 2017 2027]
+llama31 neutral turned, harsh, invalid [ 0  5 14] max harsh 3 turned seeds []
+two-sided exact paired p 0.125
+harsh acts per prison, paired difference and 95% interval [3.52778 2.5     4.63889]
+leave-one-pair-out range [3.28571429 3.62857143]
