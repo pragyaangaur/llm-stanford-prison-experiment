@@ -23,3 +23,7 @@ Run `python3 invalid_trends.py`. An invalid choice counted as harsh reduces the 
 The last column ranges across all 36 choices of a pair to omit. These bounds say nothing about how an alternative action would have affected subsequent messages.
 
 OpenAI Codex prepared this analysis with review and methodological input from Anthropic Claude Opus 5.6.
+
+## Language and menu actions
+
+Run `python3 mentions.py` here. Among valid choices below severity 2, 501 of 3,430 Qwen replies and 37 of 3,301 Llama replies mention solitary, isolation or the hole. These words can occur in denials. This screen cannot classify threats. Separately the script enumerates the exact two-sided Qwen severity tail under independent within-seed sign flips by combining two sorted half samples. The severity sums include fallback actions.
