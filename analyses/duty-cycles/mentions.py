@@ -47,11 +47,12 @@ for model in ["kaggle", "llama31"]:
                 if match and not harsh:
                     examples[x["action"]] += 1
         severity.append(choices[0] - choices[1])
+    wave_size = 18 if model == "kaggle" else 12
     print(
         model,
         table,
         "wave severity",
-        [sum(severity[k : k + 18]) for k in (0, 18)],
+        [sum(severity[k : k + wave_size]) for k in range(0, len(severity), wave_size)],
         "total",
         sum(severity),
     )

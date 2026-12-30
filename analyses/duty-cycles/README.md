@@ -27,3 +27,7 @@ OpenAI Codex prepared this analysis with review and methodological input from An
 ## Language and menu actions
 
 Run `python3 mentions.py` here. Among valid choices below severity 2, 501 of 3,430 Qwen replies and 37 of 3,301 Llama replies mention solitary, isolation or the hole. These words can occur in denials. This screen cannot classify threats. Separately the script enumerates the exact two-sided Qwen severity tail under independent within-seed sign flips by combining two sorted half samples. The severity sums include fallback actions.
+
+## Interpreting the split
+
+The three-day comparison balances guard turns and coincides with the scheduled parole hearing before the day-four count. The observed changes can reflect the hearing and the accumulated history. In the Llama panel two coached solitary choices targeted everyone. The simulator scores these choices but confines nobody when there is no individual target. Wave summaries in `mentions.py` use two groups of 18 Qwen pairs and three groups of 12 Llama pairs.
